@@ -17,9 +17,22 @@ reviewer sees the *shape* of a change (system → design → flow → code) and 
 **intent split** — what was asked for vs. what else got touched — before reading
 a single line of raw diff.
 
-The engine is a real CLI in this repo. Your job is to drive it, read its grounded
+The engine is a real CLI — a self-contained binary bundled *with this plugin*
+(and also installable standalone). Your job is to drive it, read its grounded
 output, and add judgment on top — never to invent structure the tool didn't
 extract.
+
+## The `atlas` engine
+
+Every step below runs the `atlas` command. When this plugin is enabled, `atlas`
+is already on your PATH — it launches the engine bundled inside the plugin
+(`bundle/atlas.cjs` via `bin/atlas`), so **nothing needs to be installed**; Node
+(which Claude Code already runs on) is the only requirement.
+
+If a call ever fails with `atlas: command not found`, the bundled launcher isn't
+resolving. Tell the user they can install the engine standalone with
+`npm install -g github:razielron/atlas-vizualizaion`, then retry. Never fall back
+to hand-authoring the model — the grounding guarantee depends on the engine.
 
 ## When to use
 

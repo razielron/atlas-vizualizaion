@@ -54,36 +54,33 @@ server. Artifacts are written to `.atlas/artifacts/`.
 
 ---
 
-## Install on a new PC (Claude Code plugin)
+## Install on a new PC
 
-Atlas is two coupled pieces: the **`atlas` CLI engine** (does the grounded work)
-and a thin **Claude Code skill** (drives it). To use `/atlas` in *any* repo on a
-fresh machine:
-
-**1. Install the engine** — puts `atlas` on your PATH; it builds on install:
-
-```bash
-npm install -g github:razielron/atlas-vizualizaion
-atlas --help        # verify it resolved
-```
-
-**2. Install the skill** as a plugin, from inside Claude Code:
+### As a Claude Code plugin — one step, no terminal
 
 ```
 /plugin marketplace add razielron/atlas-vizualizaion
 /plugin install atlas@atlas
 ```
 
-`/atlas` is now available in every project. Update later with
-`/plugin marketplace update atlas`.
+The engine ships **bundled inside the plugin** (a self-contained `bundle/atlas.cjs`
+launched via `bin/atlas` on PATH), so `/atlas` works immediately in *any* project —
+there's nothing else to install. Node ≥ 18 (which Claude Code already runs on) is
+the only requirement. Update later with `/plugin marketplace update atlas`.
 
-> Needs Node ≥ 18 and git. If `atlas` isn't found after step 1, reopen your
-> terminal so the new PATH entry is picked up. Private-repo installs need
-> `gh auth login` (or a `GITHUB_TOKEN`).
+### As a standalone CLI — optional
 
-Prefer to work inside this repo only? Skip the plugin — clone it, run
-`npm install && npm run build`, and open it in Claude Code; the project-scoped
-skill in `.claude/skills/atlas/` loads automatically.
+The same engine is also a normal npm binary, if you want `atlas` in your own
+terminal independent of Claude Code:
+
+```bash
+npm install -g github:razielron/atlas-vizualizaion   # builds on install; puts `atlas` on PATH
+atlas scan . && atlas view . --open
+```
+
+> The two paths are the same engine from the same source (`src/`). The plugin uses
+> a prebuilt bundle so it needs no `npm install`; the standalone CLI compiles from
+> `dist/`. Private-repo installs of the CLI need `gh auth login` (or a `GITHUB_TOKEN`).
 
 ---
 

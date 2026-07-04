@@ -15,6 +15,7 @@
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
+    "bundle": "npm run build && esbuild dist/cli.js --bundle --platform=node --format=cjs --target=node18 --outfile=bundle/atlas.cjs",
     "prepare": "npm run build",
     "atlas": "tsx src/cli.ts",
     "dev": "tsx src/cli.ts",
@@ -36,6 +37,7 @@
   },
   "devDependencies": {
     "@types/node": "^20.14.0",
+    "esbuild": "^0.28.1",
     "tsx": "^4.16.0",
     "vitest": "^2.0.5"
   },

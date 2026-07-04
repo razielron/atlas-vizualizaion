@@ -1,0 +1,10 @@
+#!/bin/sh
+# Atlas plugin launcher.
+#
+# When this plugin is enabled, Claude Code puts this `bin/` directory on the
+# Bash PATH, so `atlas ...` in the skill resolves here. We exec the fully
+# self-contained bundled engine (bundle/atlas.cjs — no node_modules needed),
+# located relative to THIS script so it works from any plugin cache path
+# without relying on ${CLAUDE_PLUGIN_ROOT} (which is not exported to skills).
+here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+exec node "$here/../bundle/atlas.cjs" "$@"

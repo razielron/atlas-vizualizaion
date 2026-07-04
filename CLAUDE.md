@@ -12,6 +12,10 @@ change as a visual diff on it. This repo is the Phase-1 CLI + skill.
 - `src/pipeline/` — `scan` (cold start), `before` (reconstruct base), `recap` (the analysis).
 - `src/render/` — the self-contained HTML artifact.
 - `src/cli.ts` — `atlas scan | recap | view`.
+- `bin/atlas` + `bundle/atlas.cjs` — the plugin ships the engine bundled: `bin/atlas`
+  is a PATH launcher (Claude Code adds `bin/` to PATH) that execs the self-contained
+  `bundle/atlas.cjs`. Same engine as the standalone CLI, just prebuilt so the plugin
+  needs no `npm install`.
 
 ## Conventions
 - ESM + NodeNext: intra-repo imports use explicit `.js` specifiers.
@@ -22,6 +26,9 @@ change as a visual diff on it. This repo is the Phase-1 CLI + skill.
 
 ## Commands
 - `npm run typecheck` · `npm test` (vitest, incl. end-to-end recap on temp git repos) · `npm run build`
+- `npm run bundle` — rebuild the shipped `bundle/atlas.cjs` (esbuild, inlines the
+  TypeScript compiler). **Run this and commit the result whenever you change the
+  engine**, or the plugin will ship a stale binary. It's a committed artifact.
 - Try it: `node dist/cli.js scan .` then `node dist/cli.js view . --open`.
 
 ## Adding a design type

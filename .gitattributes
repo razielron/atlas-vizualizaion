@@ -1,0 +1,8 @@
+# The plugin launcher is a POSIX shell script: it MUST stay LF so the shebang
+# works when the plugin is installed on macOS/Linux. Never convert to CRLF.
+bin/atlas text eol=lf
+
+# The self-contained engine bundle is a generated ~10MB artifact. Treat it as
+# binary so git never applies line-ending conversion (which would corrupt it)
+# and doesn't produce noisy diffs on every rebuild.
+bundle/atlas.cjs binary
