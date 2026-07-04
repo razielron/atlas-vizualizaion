@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "artifacts",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "8099", "--directory", "C:/Users/USER/repos/atlas-vizualizaion/.atlas/artifacts"],
+      "port": 8099
+    }
+  ]
+}

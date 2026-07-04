@@ -1,0 +1,16 @@
+{
+  "name": "atlas",
+  "displayName": "Atlas",
+  "version": "0.1.0",
+  "description": "Render a change as a layered visual map (system → design → flow → code) with an intent split (requested vs. side effects), instead of reviewing a raw diff. Requires the `atlas` CLI engine (npm i -g github:razielron/atlas-vizualizaion).",
+  "author": {
+    "name": "razielron",
+    "email": "razielron@gmail.com"
+  },
+  "homepage": "https://github.com/razielron/atlas-vizualizaion",
+  "repository": "https://github.com/razielron/atlas-vizualizaion",
+  "license": "MIT",
+  "keywords": ["visualization", "code-review", "diff", "ai-agents", "architecture"],
+  "skills": "./.claude/skills/",
+  "defaultEnabled": true
+}

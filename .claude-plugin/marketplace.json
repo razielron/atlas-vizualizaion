@@ -1,0 +1,26 @@
+{
+  "name": "atlas",
+  "metadata": {
+    "description": "Atlas — a living, layered visual map of your codebase; renders every change as a visual diff on a persistent model."
+  },
+  "owner": {
+    "name": "razielron",
+    "email": "razielron@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "atlas",
+      "source": "./",
+      "description": "Render a change as a layered visual map (system → design → flow → code) with an intent split (requested vs. side effects), instead of reviewing a raw diff.",
+      "version": "0.1.0",
+      "author": {
+        "name": "razielron",
+        "email": "razielron@gmail.com"
+      },
+      "homepage": "https://github.com/razielron/atlas-vizualizaion",
+      "license": "MIT",
+      "keywords": ["visualization", "code-review", "diff", "ai-agents", "architecture"],
+      "category": "development-workflows"
+    }
+  ]
+}
